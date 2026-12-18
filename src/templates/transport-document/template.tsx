@@ -115,7 +115,8 @@ export const CargoDocumentTemplate: FunctionComponent<TemplateProps<CargoDocumen
     consignmentItems,
     currency,
     valueCurrency,
-    terms
+    terms,
+    issueDate
   } = recipient
 
   const containerStyle = css`
@@ -239,6 +240,27 @@ export const CargoDocumentTemplate: FunctionComponent<TemplateProps<CargoDocumen
 
   return (
     <div css={containerStyle}>
+      <div className='m-0 border-2 border-[#333] p-2 border-b-0 bg-slate-900'>
+        <p className='text-xs m-0 text-white font-thin'>
+          <b>NOTICE: </b>
+          {corridor === 'SG' ? (
+            <>
+              This is a <b className='text-dark'>Credore™️</b> eBL governed by the law of the jurisdiction of Singapore,
+              which has adopted or aligned with the{' '}
+              <b>UNCITRAL Model Law on Electronic Transferable Records ("MLETR")</b>. This <b>Credore™️</b> eBL meets
+              the requirements of the MLETR as implemented under the law of Singapore, which gives legal recognition to
+              it as equivalent to a paper bill of lading.
+            </>
+          ) : (
+            <>
+              This is a <b>Credore™️</b> eBL governed by English law and intended to qualify as an electronic trade
+              document under the Electronic Trade Documents Act 2023. This <b>Credore™️</b> eBL is issued, signed,
+              possessed, indorsed, transferred, surrendered and/or otherwise dealt with through the <b>Credore™️</b> eBL
+              Platform as a reliable system for the purposes of the Electronic Trade Documents Act 2023.
+            </>
+          )}
+        </p>
+      </div>
       {qrCode?.uri ? (
         <div
           style={{
@@ -637,14 +659,20 @@ export const CargoDocumentTemplate: FunctionComponent<TemplateProps<CargoDocumen
                 </span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                {consignmentItems?.map((item, index) => (
+                {/* {consignmentItems?.map((item, index) => (
                   <span css={textXs} key={index}>
                     <b style={{ textTransform: 'uppercase' }}>HSCODE: </b>
                     {item?.hSCodes?.[0] ?? '--'} <br />
                     <b style={{ textTransform: 'uppercase' }}>Item: </b>
                     {item?.descriptionOfGoods?.[0] ?? '--'}
                   </span>
-                ))}
+                ))} */}
+                <span css={textXs}>
+                    <b style={{ textTransform: 'uppercase' }}>HSCODE: </b>
+                    {goods_HSCode ?? '--'} <br />
+                    <b style={{ textTransform: 'uppercase' }}>Item: </b>
+                    {goods_descriptionOfGoods ?? '--'}
+                  </span>
               </div>
               <br />
               <span css={textXs}>
@@ -790,7 +818,9 @@ export const CargoDocumentTemplate: FunctionComponent<TemplateProps<CargoDocumen
             <span css={cellText}>{invoicePayableAt}</span>
           </td>
           <td css={tableTd} style={{ border: 0, borderRight: 1 }}>
-            <span css={cellText}>{exporterCompanyName}</span>
+            <span css={cellText}>
+              {/* {exporterCompanyName} */}
+              </span>
           </td>
           <td css={tableTd} style={{ border: 0, borderRight: 1 }}>
             <span css={cellText}>1</span>
@@ -806,7 +836,7 @@ export const CargoDocumentTemplate: FunctionComponent<TemplateProps<CargoDocumen
               .format("DD/MM/YYYY")}
           </td> */}
           <td css={tableTd} style={{ border: 0, borderRight: 1 }}>
-            <span css={cellText}>{moment(carrierSignTime).format('DD/MM/YYYY')}</span>
+            <span css={cellText}>{moment(issueDate).format('DD/MM/YYYY')}</span>
           </td>
         </tr>
 
