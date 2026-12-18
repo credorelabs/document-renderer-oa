@@ -1,3 +1,4 @@
+import '../src/styles/tailwind.css';
 import { configure, addDecorator } from "@storybook/react";
 import { withKnobs } from "@storybook/addon-knobs";
 

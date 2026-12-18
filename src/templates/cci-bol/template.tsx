@@ -216,6 +216,9 @@ export const CCIBolTemplate: FunctionComponent<TemplateProps<CCICargoDocument>> 
     qrCode
   } = recipient
 
+  const qrCodeData = qrCode?.uri || 'https://dev.verify.credore.xyz'
+  const verifyUrl = qrCodeData?.includes('dev.verify') ? 'https://dev.verify.credore.xyz' : 'https://verify.credore.xyz'
+  const verifyUrlText = qrCodeData?.includes('dev.verify') ? 'www.dev.verify.credore.xyz' : 'www.verify.credore.xyz'
   const containerStyle = css`
     margin: auto;
     padding: 15px;
@@ -358,54 +361,67 @@ export const CCIBolTemplate: FunctionComponent<TemplateProps<CCICargoDocument>> 
 
   return (
     <div css={containerStyle}>
-      {qrCode?.uri ? (
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            margin: 0,
-            border: '2px solid #333',
-            padding: '0.25rem',
-            paddingLeft: '1rem',
-            background: '#DDF2E9'
-          }}
-        >
-          <img src={carrierLogo} alt='Image' style={{ height: '100px', width: 'auto', objectFit: 'contain' }} />
-          <div style={{ fontSize: '1.875rem', lineHeight: '2.25rem', textAlign: 'center', color: '#093228' }}>
-            <b>BILL OF LADING</b> (ELECTRONIC)
-          </div>
+      <div className='m-0 border-2 border-[#333] p-2 border-b-0 bg-slate-900'>
+        <p className='text-xs m-0 text-white font-thin'>
+          <b>NOTICE: </b>
+          {corridor === 'SG' ? (
+            <>
+              This is a <b className='text-dark'>Credore™️</b> eBL governed by the law of the jurisdiction of Singapore,
+              which has adopted or aligned with the{' '}
+              <b>UNCITRAL Model Law on Electronic Transferable Records ("MLETR")</b>. This <b>Credore™️</b> eBL meets
+              the requirements of the MLETR as implemented under the law of Singapore, which gives legal recognition to
+              it as equivalent to a paper bill of lading.
+            </>
+          ) : (
+            <>
+              This is a <b>Credore™️</b> eBL governed by English law and intended to qualify as an electronic trade
+              document under the Electronic Trade Documents Act 2023. This <b>Credore™️</b> eBL is issued, signed,
+              possessed, indorsed, transferred, surrendered and/or otherwise dealt with through the <b>Credore™️</b> eBL
+              Platform as a reliable system for the purposes of the Electronic Trade Documents Act 2023.
+            </>
+          )}
+        </p>
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: qrCode?.uri ? 'space-between' : 'center',
+          alignItems: 'center',
+          margin: 0,
+          border: '2px solid #333',
+          padding: '0.5rem',
+          paddingLeft: qrCode?.uri ? '1rem' : '0.5rem',
+          background: '#DDF2E9',
+          gap: qrCode?.uri ? 0 : 40
+        }}
+      >
+        <img src={carrierLogo} alt='Image' style={{ height: '100px', width: 'auto', objectFit: 'contain' }} />
 
-          <div>
-            {qrCode?.uri !== undefined ? (
-              <QRCodeSVG
-                value={qrCode?.uri}
-                style={{ height: 80, width: 'auto', objectFit: 'contain', padding: '.5rem' }}
-              />
-            ) : (
-              <></>
-            )}
-          </div>
-        </div>
-      ) : (
+        {/* <div className='text-center text-5xl text[#093228]' */}
         <div
-          style={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            margin: 0,
-            border: '2px solid #333',
-            padding: '0.5rem',
-            background: '#DDF2E9',
-            gap: 40
-          }}
+          className='text-lg md:text-xl lg:text-3xl text-center text-[#093228]'
+          // style={{
+          //   fontSize: '1.875rem',
+          //   lineHeight: '2.25rem',
+          //   textAlign: 'center',
+          //   color: '#093228'
+          // }}
         >
-          <img src={carrierLogo} alt='Image' style={{ height: '100px', width: 'auto', objectFit: 'contain' }} />
-          <div style={{ fontSize: '1.875rem', lineHeight: '2.25rem', textAlign: 'center', color: '#093228' }}>
-            <b>BILL OF LADING</b> (ELECTRONIC)
-          </div>
+          <b>BILL OF LADING</b> (ELECTRONIC)
         </div>
-      )}
+
+        {qrCode?.uri && (
+          <QRCodeSVG
+            value={qrCode.uri}
+            style={{
+              height: 80,
+              width: 'auto',
+              objectFit: 'contain',
+              padding: '.5rem'
+            }}
+          />
+        )}
+      </div>
       {/* <div>
                   {data?.dcsaBolVerifiableDocument?.qrcode_data?.id !== undefined ? (
                     <QRCode
@@ -863,12 +879,12 @@ export const CCIBolTemplate: FunctionComponent<TemplateProps<CCICargoDocument>> 
                 This is an Electronic Original Bill of Lading . The authenticity of this document may be verified
                 at&nbsp;{' '}
                 <a
-                  href='https://dev.verify.credore.xyz/'
+                  href={verifyUrl}
                   target='_blank'
                   rel='noopener noreferrer'
                   style={{ color: 'rgb(6, 70, 98)', textDecoration: 'none' }}
                 >
-                  <b>www.dev.verify.credore.xyz</b>
+                  <b>{verifyUrlText}</b>
                 </a>
               </p>
               <div style={{ padding: '0.75rem', alignItems: 'center' }}>
