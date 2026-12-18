@@ -1,3 +1,4 @@
+
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const CompressionPlugin = require("compression-webpack-plugin");
 const BrotliPlugin = require("brotli-webpack-plugin");
@@ -11,20 +12,41 @@ module.exports = {
   entry: {
     app: ["./src/index.tsx"]
   },
+
   context: path.resolve(__dirname),
+
   mode: IS_DEV ? "development" : "production",
+
   target: "web",
+
   output: {
     path: path.resolve(__dirname, "dist"),
     filename: "[name].[hash:7].js",
     publicPath: "/"
   },
+
   module: {
     rules: [
+      // Updated CSS processing for Tailwind
       {
         test: /\.css$/,
-        use: ['style-loader', 'css-loader'],
+        use: [
+          require.resolve("style-loader"),
+          {
+            loader: require.resolve("css-loader"),
+            options: {
+              importLoaders: 1
+            }
+          },
+          {
+            loader: require.resolve("postcss-loader"),
+            options: {
+              implementation: require("postcss")
+            }
+          }
+        ]
       },
+
       {
         test: /\.(ts|js)x?$/,
         exclude: /node_modules/,
@@ -32,6 +54,7 @@ module.exports = {
           loader: "babel-loader"
         }
       },
+
       {
         test: /\.(png|jpe?g|gif|svg)$/i,
         use: [
@@ -39,23 +62,34 @@ module.exports = {
             loader: "file-loader",
             options: {
               name: "[name].[hash:7].[ext]",
-              outputPath: "src/templates/boe-main/" // Optional: specify the output folder for images
+              outputPath: "src/templates/boe-main/"
             }
           }
         ]
       }
     ]
   },
+
   plugins: [
     new webpack.EnvironmentPlugin(["NODE_ENV", "NET"]),
+
     new HtmlWebpackPlugin({
       filename: "index.html",
       template: `${__dirname}/static/index.html`
     }),
+
     ...(IS_PROD
-      ? [new CompressionPlugin({ test: /\.(js|css|html|svg)$/ }), new BrotliPlugin({ test: /\.(js|css|html|svg)$/ })]
+      ? [
+          new CompressionPlugin({
+            test: /\.(js|css|html|svg)$/
+          }),
+          new BrotliPlugin({
+            test: /\.(js|css|html|svg)$/
+          })
+        ]
       : [])
   ],
+
   optimization: {
     splitChunks: {
       cacheGroups: {
@@ -68,8 +102,6 @@ module.exports = {
     }
   },
 
-  // Using cheap-eval-source-map for build times
-  // switch to inline-source-map if detailed debugging needed
   devtool: IS_PROD ? false : "cheap-eval-source-map",
 
   devServer: {
@@ -92,5 +124,6 @@ module.exports = {
       "react-dom": "@hot-loader/react-dom"
     }
   },
+
   bail: true
 };
