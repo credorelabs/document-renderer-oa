@@ -10,8 +10,10 @@
 
 module.exports = {
   content: [
-    './src/**/*.{js,jsx,ts,tsx}',
-    './examples/**/*.{js,jsx,ts,tsx,mdx}'
+    './src/**/*.{html,js,jsx,ts,tsx,mdx}',
+    './examples/**/*.{html,js,jsx,ts,tsx,mdx}',
+    './application/**/*.{html,js,jsx,ts,tsx}',
+    './static/**/*.html'
   ],
   corePlugins: {
     preflight: false
