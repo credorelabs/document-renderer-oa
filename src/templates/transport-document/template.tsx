@@ -933,7 +933,7 @@ export const CargoDocumentTemplate: FunctionComponent<TemplateProps<CargoDocumen
 
               <div css={cellContent} style={{ marginTop: 0 }}>
                 <p css={signatureCellText}>
-                  Signing Date & Time:&nbsp;<b>{moment(carrierSignTime).format('DD/MM/YYYY HH:mm:ss')}</b>
+                  Signing Date & Time:&nbsp;<b>{moment(issueDate).format('DD/MM/YYYY HH:mm:ss')}</b>
                 </p>
                 <p css={signatureCellText}>
                   Place of Signing:&nbsp;<b>{carrierSignerPlace}</b>
@@ -948,18 +948,6 @@ export const CargoDocumentTemplate: FunctionComponent<TemplateProps<CargoDocumen
               Authorised Signatory
             </h6>
             {/* </div> */}
-          </td>
-        </tr>
-        <tr css={tableTr}>
-          <td css={tableTd} colSpan={2} style={{ border: 0, borderTop: 1 }}>
-            <span css={cellHeader}>Disclaimer:</span>
-            <span css={cellText}>
-              This document, originally existing in electronic or paper or both formats, has been converted to the
-              TradeTrust-recommended format, ensuring MLETR compliance. The converted document, in compliance with
-              Section 4(1) of the Electronic Trade Document Act, holds the same legal validity. Any unauthorized
-              alterations or modifications are strictly prohibited. Verify its integrity and authenticity through
-              approved channels.
-            </span>
           </td>
         </tr>
       </table>
